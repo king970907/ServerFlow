@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@import '@vue-flow/core/dist/style.css';
+
+/* 全域 design token 一律定義在這裡 */
+@theme {
+  /* 平常：藍色節點、淡藍色連線 */
+  --color-flow-node: #e6f1fb;
+  --color-flow-node-border: #85b7eb;
+  --color-flow-node-text: #0c447c;
+  --color-flow-edge: #85b7eb;
+  /* 無流量 */
+  --color-flow-idle: #f1efe8;
+  --color-flow-idle-border: #b4b2a9;
+  /* 錯誤來源、受影響、錯誤經過、呼叫失敗 */
+  --color-flow-error: #e24b4a;
+  --color-flow-error-strong: #a32d2d;
+  /* 泡泡嚴重度：錯誤、警告、業務 */
+  --color-severity-error: #e24b4a;
+  --color-severity-warning: #ef9f27;
+  --color-severity-business: #888780;
+}
+
+/* 彈出的選單、彈窗一律在浮動面板（z-10）之上，避免被概況面板蓋住 */
+[data-reka-popper-content-wrapper] {
+  z-index: 50 !important;
+}

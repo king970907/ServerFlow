@@ -1,0 +1,38 @@
+[project]
+name = "server-flow-backend"
+version = "0.1.0"
+description = "Server Flow 後端：模擬服務、log 收集與錯誤判定、REST API、SSE、AI 分析"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastapi>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.16.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# 這是應用程式，不是要發佈的套件，不需要打包
+package = false
+
+[tool.pytest.ini_options]
+# 讓測試可以直接 import app
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/F：基本錯誤；I：import 排序；B：常見的 bug 寫法；UP：使用新版 Python 語法
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# 測試裡手寫的 span 一列一個，比較好對照；允許比較長
+"tests/**" = ["E501"]

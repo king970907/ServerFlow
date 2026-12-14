@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+package-lock.json
+auto-imports.d.ts
+components.d.ts
+src/core/api/

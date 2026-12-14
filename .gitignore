@@ -1,0 +1,29 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.log
+npm-debug.log*
+
+# 環境變數（只 commit .env.example）
+.env
+.env.*
+!.env.example
+*.local
+
+# Python（後端之後加入）
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+
+# 自動產生的 API 客戶端（之後改用 hey-api 時由 codegen 產生，不進 repo）
+frontend/src/core/api/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
